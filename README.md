@@ -78,6 +78,6 @@ npm run preview
 ```
 
 После запуска dev-сервера проект будет доступен по адресу:
-👉 `http://localhost:5173`
+`http://localhost:5173`
 
 ---
