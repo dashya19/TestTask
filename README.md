@@ -1,5 +1,83 @@
-# Vue 3 + TypeScript + Vite
+# Управление учетными записями
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+**Vue Frontend Developer**.
+Реализована форма для управления учетными записями с использованием **Vue 3 + Composition API**, **TypeScript**, **Pinia** и **Vite**.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+---
+
+## 🚀 Функционал
+
+* Добавление учетных записей кнопкой **"+"**
+
+* Удаление учетных записей кнопкой **"корзина"**
+
+* Поля учетной записи:
+
+  * **Метка** — необязательное поле, максимум 50 символов.
+
+    * Несколько меток разделяются символом `;`.
+    * Метки преобразуются в массив объектов `{ text: string }`.
+  * **Тип записи** — выпадающий список:
+
+    * **Локальная** — отображается поле "Пароль"
+    * **LDAP** — поле "Пароль" скрыто и сохраняется как `null`
+  * **Логин** — обязательное поле (максимум 100 символов)
+  * **Пароль** — обязательное поле для "Локальной" записи (максимум 100 символов)
+
+* Валидация при потере фокуса (blur) или изменении значения:
+
+  * Обязательные поля подсвечиваются красной рамкой при ошибке
+  * Ошибки отображаются под соответствующим полем
+
+* Сохранение состояния в **Pinia** и **localStorage**
+
+  * При обновлении страницы учетные записи восстанавливаются
+
+---
+
+## 🛠️ Стек технологий
+
+* [Vue.js 3](https://vuejs.org/) + Composition API
+* [TypeScript](https://www.typescriptlang.org/)
+* [Pinia](https://pinia.vuejs.org/) (стейт-менеджер)
+* [Vite](https://vitejs.dev/) (сборка)
+
+---
+
+## 📂 Структура проекта
+
+```
+src/
+ ├── assets/           # Иконки (plus, trash, eye, eye-slash)
+ ├── components/
+ │    └── AccountsForm.vue   # Основная форма
+ ├── stores/
+ │    └── accounts.ts        # Pinia store для работы с аккаунтами
+ ├── App.vue                 # Корневой компонент
+ ├── main.ts                 # Точка входа
+ ├── style.css               # Глобальные стили
+index.html                   # HTML-шаблон
+```
+
+---
+
+## ⚙️ Установка и запуск
+
+```bash
+# Установить зависимости
+npm install
+
+# Запустить dev-сервер
+npm run dev
+
+# Сборка для продакшена
+npm run build
+
+# Локальный предпросмотр сборки
+npm run preview
+```
+
+После запуска dev-сервера проект будет доступен по адресу:
+👉 `http://localhost:5173`
+
+---
